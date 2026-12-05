@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pymssql
-  version: "2.4.6"
+  version: "2.4.7"
 
 package:
   name: ${{ name|lower }}
@@ -10,12 +10,12 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 2399f7dabcbacd56f10337f353a885a0954be611f6ec8da0e9a5d0f6f0311e0f
+  sha256: f585f2fd2ed7c0797711928ef8d051591b760e796fec9c62f7ea5ed58cfb4871
   patches:
     - patches/0001-customize-compiler.patch
 
 build:
-  number: 1
+  number: 0
   script:
     - if: unix
       then:
