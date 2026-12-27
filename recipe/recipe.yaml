@@ -20,12 +20,11 @@ build:
     - if: unix
       then:
         - export LINK_FREETDS_STATICALLY=NO
-        - python setup.py build_ext --include-dirs=$PREFIX/include --library-dirs=$PREFIX/lib
-    - if: win
-      then:
+        - export PYMSSQL_FREETDS=$PREFIX
+      else:
         - set LINK_FREETDS_STATICALLY=NO
-        - python setup.py build_ext --include-dirs=%PREFIX%\include --library-dirs=%PREFIX%\lib
-    - python setup.py install --single-version-externally-managed --record record.txt
+        - set PYMSSQL_FREETDS=%LIBRARY_PREFIX%
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   build:
