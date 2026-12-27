@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pymssql
-  version: "2.4.8"
+  version: "2.5.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: c686193b82d094f387ebaae000dbf3b88331d0ddc9f80729487d639cbdf08b13
+  sha256: 5dfb35407bc9626b42b0e709d0d8c086a57bff3144723fefa4fa75902ba259fa
   patches:
     - patches/0001-customize-compiler.patch
 
@@ -20,12 +20,11 @@ build:
     - if: unix
       then:
         - export LINK_FREETDS_STATICALLY=NO
-        - python setup.py build_ext --include-dirs=$PREFIX/include --library-dirs=$PREFIX/lib
-    - if: win
-      then:
+        - export PYMSSQL_FREETDS=$PREFIX
+      else:
         - set LINK_FREETDS_STATICALLY=NO
-        - python setup.py build_ext --include-dirs=%PREFIX%\include --library-dirs=%PREFIX%\lib
-    - python setup.py install --single-version-externally-managed --record record.txt
+        - set PYMSSQL_FREETDS=%LIBRARY_PREFIX%
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   build:
